@@ -103,6 +103,7 @@ Após preview URL publicada:
 
 ## Pendente (evidência)
 
-- [ ] URL de preview/produção registrada em `evidencias/semana-01/`
+- [x] URL de preview/produção registrada em `evidencias/semana-01/`
 - [ ] Screenshot ou link do GitHub Actions verde
-- [ ] Branch/tag `semana-01`
+- [x] Branch/tag `semana-01`
+- [ ] Git conectado no Vercel (deploy automático em push)
