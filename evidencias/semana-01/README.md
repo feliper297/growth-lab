@@ -28,11 +28,14 @@ npm run test:domain → 5 passou, 0 falhou
 8. Feedback (modo avaliador) → `/feedback`
 9. Histórico → `/history`
 
-## Repositório
+## Repositório e deploy
 
 - GitHub: https://github.com/feliper297/growth-lab
 - Tag: `semana-01`
 - Clone de trabalho: `C:\Users\Alinqueson\growth-lab`
+- **Produção Vercel:** https://growth-lab-app-blond.vercel.app (HTTP 200 verificado)
+- Inspect deploy: https://vercel.com/feliper297s-projects/growth-lab-app/5MVwgCgR3SY5iyDYTTDd5pkvGEmM
+- CI GitHub Actions: verde em `main`
 
 ## Bloqueio conhecido
 

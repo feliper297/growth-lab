@@ -38,15 +38,18 @@ Ou crie manualmente em https://github.com/new e conecte o remote.
 
 ## 2. Conectar Vercel
 
-1. Acesse [vercel.com/new](https://vercel.com/new)
-2. Importe o repositório `growth-lab`
-3. **Root Directory:** `growth-lab-app` ← obrigatório (monorepo)
-4. Framework Preset: **Vite** (detectado automaticamente)
-5. Build Command: `npm run build` (default)
-6. Output Directory: `dist` (default)
-7. Deploy
+**Status (2026-08-05):** deploy concluído via Vercel CLI.
 
-O arquivo `growth-lab-app/vercel.json` já inclui rewrites SPA para React Router.
+| Ambiente | URL |
+|---|---|
+| Produção (alias) | https://growth-lab-app-blond.vercel.app |
+| Deployment | https://growth-lab-a2pwoyoqb-feliper297s-projects.vercel.app |
+| Dashboard | https://vercel.com/feliper297s-projects/growth-lab-app |
+
+Para reconectar ao GitHub (deploy automático em push):
+
+1. Vercel → Project Settings → Git → Connect `feliper297/growth-lab`
+2. **Root Directory:** `growth-lab-app`
 
 ---
 
