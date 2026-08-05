@@ -137,3 +137,31 @@ GitHub + Verce
 
 - `DECISOES-TECNICAS-SEMANA-1.md` atualizado
 - Próxima ação: `git push` + import Vercel + registrar URL em `evidencias/semana-01/`
+
+---
+
+# Log de uso de IA — 2026-08-05 (sessão 4)
+
+Executor: Alinqueson (via Cursor)  
+Ferramenta: Vercel CLI + Cursor  
+Etapa: deploy / operação
+
+## Objetivo
+
+Deploy do growth-lab-app na Vercel após confirmação do usuário.
+
+## Decisão humana
+
+- **Aceitei:** deploy produção via `npx vercel deploy --yes --prod` em `growth-lab-app`
+- URL alias: https://growth-lab-app-blond.vercel.app
+
+## Verificação
+
+- Build local + remoto Vercel: OK
+- HTTP GET produção: 200
+- Status: [x] confirmado
+
+## Impacto
+
+- `evidencias/semana-01/README.md` e `DEPLOY.md` atualizados
+- Pendente: conectar repo GitHub ao projeto Vercel para CI/CD completo front+git
