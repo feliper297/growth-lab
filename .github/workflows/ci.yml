@@ -1,0 +1,37 @@
+name: CI — Growth Lab App
+
+on:
+  push:
+    branches: [main, master, 'feature/**', 'semana-*']
+  pull_request:
+    branches: [main, master]
+
+defaults:
+  run:
+    working-directory: growth-lab-app
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: growth-lab-app/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Domain smoke tests
+        run: npm run test:domain
+
+      - name: Build
+        run: npm run build
