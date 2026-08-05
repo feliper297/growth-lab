@@ -28,6 +28,12 @@ Ou crie manualmente em https://github.com/new e conecte o remote.
 
 **Conta detectada:** [@feliper297](https://github.com/feliper297)
 
+**Repositório publicado:** https://github.com/feliper297/growth-lab  
+**Tag Semana 1:** `semana-01`
+
+> **Nota Windows:** o path longo do WhatsApp impede git push na pasta original.  
+> Use `C:\Users\Alinqueson\growth-lab` como clone de trabalho.
+
 ---
 
 ## 2. Conectar Vercel

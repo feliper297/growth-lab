@@ -27,6 +27,6 @@ Migrar persistência local → Supabase com RLS, fechar jornadas ponta a ponta c
 
 Resolver path longo no Windows (mover repo ou usar subst) para Vitest/Playwright estáveis.
 
-## Persistência Semana 2 — confirmado
+## Persistência Semana 2 — confirmado (2026-08-05)
 
-**Supabase** (Postgres + RLS + migrations). Semana 1 permanece localStorage com UI honesta até migração.
+**Supabase** (Postgres + RLS + migrations via CLI). Adapter `SupabaseRepository` substituirá `LocalStorageRepository` mantendo a mesma interface.

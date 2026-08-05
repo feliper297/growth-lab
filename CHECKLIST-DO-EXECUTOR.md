@@ -22,7 +22,7 @@ Nunca marque um item apenas porque começou. Ao marcar `[x]`, informe o link par
 - [x] Rodar `projeto-base/` no Mac. → Evidência: `projeto-base/STATUS-INICIAL-ESPERADO.md`, HTTP 200 :4173
 - [x] Preencher `projeto-base/STATUS-INICIAL-ESPERADO.md`.
 - [ ] Definir a data real de início no Gantt.
-- [ ] Criar ou atualizar a branch/tag da avaliação.
+- [x] Criar ou atualizar a branch/tag da avaliação. → https://github.com/feliper297/growth-lab tag `semana-01`
 - [x] Registrar o primeiro uso de IA em `anexos/LOG-DE-IA.md`.
 
 ## Entrega obrigatória de toda sexta-feira
