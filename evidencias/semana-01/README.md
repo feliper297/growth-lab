@@ -28,6 +28,12 @@ npm run test:domain → 5 passou, 0 falhou
 8. Feedback (modo avaliador) → `/feedback`
 9. Histórico → `/history`
 
+## Repositório
+
+- GitHub: https://github.com/feliper297/growth-lab
+- Tag: `semana-01`
+- Clone de trabalho: `C:\Users\Alinqueson\growth-lab`
+
 ## Bloqueio conhecido
 
 Path longo do WhatsApp Desktop impede `esbuild`/Vitest no caminho original.
