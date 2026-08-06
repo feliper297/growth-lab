@@ -1,10 +1,7 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
 import { cycleFormSchema } from '../schemas/forms'
-import { Card } from '../components/ui/Card'
-import { Input, Textarea } from '../components/ui/Input'
-import { Button } from '../components/ui/Button'
 
 export function StartCyclePage() {
   const { createCycle, saving, data } = useApp()
@@ -38,33 +35,58 @@ export function StartCyclePage() {
   }
 
   return (
-    <Card>
-      <h2 className="text-xl font-bold">Iniciar ciclo de 30 dias</h2>
-      <p className="mt-2 text-sm text-muted">Defina objetivo, demanda âncora e data. Sem isso, não há baseline comparável.</p>
-      <form className="mt-6 grid gap-4" onSubmit={handleSubmit}>
-        <Textarea
-          label="Objetivo do ciclo"
-          value={form.objective}
-          onChange={(e) => setForm({ ...form, objective: e.target.value })}
-          error={errors.objective}
-          placeholder="Ex.: Entregar walking skeleton auditável do Growth Lab e demonstrar evolução em arquitetura."
-        />
-        <Textarea
-          label="Demanda âncora (semana 1)"
-          value={form.anchorDemand}
-          onChange={(e) => setForm({ ...form, anchorDemand: e.target.value })}
-          error={errors.anchorDemand}
-          placeholder="Ex.: Fluxo mínimo ciclo → baseline → evidência → check-in → feedback."
-        />
-        <Input
-          label="Data de início"
-          type="date"
-          value={form.startDate}
-          onChange={(e) => setForm({ ...form, startDate: e.target.value })}
-          error={errors.startDate}
-        />
-        <Button type="submit" variant="primary" loading={saving}>Criar ciclo</Button>
-      </form>
-    </Card>
+    <section className="gl-section">
+      <div className="gl-section-header">
+        <div>
+          <div className="gl-eyebrow">Onboarding</div>
+          <h2>Iniciar ciclo de 30 dias</h2>
+          <p>Defina objetivo, demanda âncora e data. Sem isso, não há baseline comparável.</p>
+        </div>
+        <Link className="gl-button" to="/">
+          ← Visão geral
+        </Link>
+      </div>
+
+      <div className="gl-panel">
+        <form className="grid gap-2" onSubmit={handleSubmit}>
+          <div className="gl-field">
+            <label htmlFor="objective">Objetivo do ciclo</label>
+            <textarea
+              id="objective"
+              value={form.objective}
+              onChange={(e) => setForm({ ...form, objective: e.target.value })}
+              placeholder="Ex.: Entregar walking skeleton auditável do Growth Lab e demonstrar evolução em arquitetura."
+            />
+            {errors.objective && <span style={{ color: 'var(--red)', fontSize: 12 }}>{errors.objective}</span>}
+          </div>
+
+          <div className="gl-field">
+            <label htmlFor="anchorDemand">Demanda âncora (semana 1)</label>
+            <textarea
+              id="anchorDemand"
+              value={form.anchorDemand}
+              onChange={(e) => setForm({ ...form, anchorDemand: e.target.value })}
+              placeholder="Ex.: Fluxo mínimo ciclo → baseline → evidência → check-in → feedback."
+            />
+            {errors.anchorDemand && <span style={{ color: 'var(--red)', fontSize: 12 }}>{errors.anchorDemand}</span>}
+          </div>
+
+          <div className="gl-field">
+            <label htmlFor="startDate">Data de início</label>
+            <input
+              id="startDate"
+              type="date"
+              value={form.startDate}
+              onChange={(e) => setForm({ ...form, startDate: e.target.value })}
+            />
+            {errors.startDate && <span style={{ color: 'var(--red)', fontSize: 12 }}>{errors.startDate}</span>}
+          </div>
+
+          <button type="submit" className="gl-button primary" disabled={saving} style={{ marginTop: 8 }}>
+            {saving ? 'Salvando…' : 'Criar ciclo'}
+          </button>
+        </form>
+      </div>
+    </section>
   )
 }

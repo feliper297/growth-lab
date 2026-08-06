@@ -1,10 +1,7 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { useApp, emptyBaselineItems } from '../context/AppContext'
 import { baselineFormSchema } from '../schemas/forms'
-import { Card, Badge } from '../components/ui/Card'
-import { Textarea } from '../components/ui/Input'
-import { Button } from '../components/ui/Button'
 import type { AssessmentItem } from '../domain/types'
 
 export function BaselinePage() {
@@ -42,66 +39,82 @@ export function BaselinePage() {
   }
 
   return (
-    <Card>
-      <Badge tone="amber">Baseline — não congelada</Badge>
-      <h2 className="mt-3 text-xl font-bold">Avaliação inicial</h2>
-      <p className="mt-2 text-sm text-muted">
-        Atribua nota e justificativa por critério. Não há nota padrão — score 0 significa não preenchido.
-      </p>
+    <section className="gl-section">
+      <div className="gl-section-header">
+        <div>
+          <div className="gl-eyebrow">Baseline — não congelada</div>
+          <h2>Avaliação inicial</h2>
+          <p>Atribua nota e justificativa por critério. Não há nota padrão — score 0 significa não preenchido.</p>
+        </div>
+        <Link className="gl-button" to="/">
+          ← Visão geral
+        </Link>
+      </div>
 
-      <div className="mt-6 space-y-5">
-        {items.map((item, index) => (
-          <div key={item.dimension} className="rounded-xl border border-[var(--color-line)] p-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <strong className="text-sm">{item.dimension}</strong>
-              <label className="flex items-center gap-2 text-sm">
-                Nota
-                <input
-                  type="range"
-                  min={1}
-                  max={5}
-                  step={1}
-                  value={item.score || 1}
-                  onChange={(e) => updateItem(index, { score: Number(e.target.value) })}
-                  aria-label={`Nota para ${item.dimension}`}
+      <div className="gl-panel">
+        <div className="space-y-5">
+          {items.map((item, index) => (
+            <div key={item.dimension} style={{ border: '1px solid var(--line)', borderRadius: 14, padding: 16 }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 12, marginBottom: 10 }}>
+                <strong style={{ fontSize: 13 }}>{item.dimension}</strong>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13 }}>
+                  Nota
+                  <input
+                    type="range"
+                    min={1}
+                    max={5}
+                    step={1}
+                    value={item.score || 1}
+                    onChange={(e) => updateItem(index, { score: Number(e.target.value) })}
+                    aria-label={`Nota para ${item.dimension}`}
+                  />
+                  <span style={{ width: 24, fontWeight: 700 }}>{item.score || '—'}</span>
+                </label>
+              </div>
+              <div className="gl-field">
+                <label htmlFor={`just-${index}`}>Justificativa observável</label>
+                <textarea
+                  id={`just-${index}`}
+                  value={item.justification}
+                  onChange={(e) => updateItem(index, { justification: e.target.value })}
+                  placeholder="Descreva comportamento ou evidência que sustenta esta nota."
                 />
-                <span className="w-6 font-bold">{item.score || '—'}</span>
-              </label>
+              </div>
             </div>
-            <Textarea
-              label="Justificativa observável"
-              value={item.justification}
-              onChange={(e) => updateItem(index, { justification: e.target.value })}
-              placeholder="Descreva comportamento ou evidência que sustenta esta nota."
-            />
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
 
-      {errors && <p className="mt-4 text-sm text-red" role="alert">{errors}</p>}
+        {errors && (
+          <p style={{ color: 'var(--red)', fontSize: 13, marginTop: 16 }} role="alert">
+            {errors}
+          </p>
+        )}
 
-      <div className="mt-6 flex flex-wrap gap-2">
-        <Button
-          variant="secondary"
-          loading={saving}
-          onClick={() => {
-            if (items.some((i) => i.score > 0)) saveBaselineDraft(items)
-          }}
-        >
-          Salvar rascunho
-        </Button>
-        <Button
-          variant="primary"
-          loading={saving}
-          onClick={() => {
-            if (!validate()) return
-            confirmBaseline(items)
-            navigate('/')
-          }}
-        >
-          Confirmar baseline
-        </Button>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 20 }}>
+          <button
+            type="button"
+            className="gl-button"
+            disabled={saving}
+            onClick={() => {
+              if (items.some((i) => i.score > 0)) saveBaselineDraft(items)
+            }}
+          >
+            {saving ? 'Salvando…' : 'Salvar rascunho'}
+          </button>
+          <button
+            type="button"
+            className="gl-button primary"
+            disabled={saving}
+            onClick={() => {
+              if (!validate()) return
+              confirmBaseline(items)
+              navigate('/')
+            }}
+          >
+            Confirmar baseline
+          </button>
+        </div>
       </div>
-    </Card>
+    </section>
   )
 }

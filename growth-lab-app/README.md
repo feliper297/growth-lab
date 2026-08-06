@@ -23,6 +23,28 @@ npm run test     # testes de domínio
 npm run build    # typecheck + build
 ```
 
+### Windows — path longo (WhatsApp Desktop)
+
+Se o projeto veio pelo WhatsApp, o caminho pode ser **longo demais** para o Node/esbuild no Windows (`O sistema não pode encontrar o caminho especificado`).
+
+**Use o clone curto** (recomendado):
+
+```powershell
+# Uma vez
+git clone https://github.com/feliper297/growth-lab.git C:\Users\Alinqueson\growth-lab
+cd C:\Users\Alinqueson\growth-lab\growth-lab-app
+npm install
+
+# Sempre que for desenvolver
+npm run dev
+# ou, na raiz do repo:
+..\scripts\dev-windows.ps1
+```
+
+**Alternativa sem dev:** abra a versão em produção — https://growth-lab-app-blond.vercel.app
+
+**Preview local (sem hot reload):** `npm run build && npm run preview` também funciona no clone curto.
+
 ## Fluxo mínimo
 
 1. Iniciar ciclo (objetivo, demanda âncora, data)

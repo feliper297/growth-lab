@@ -1,65 +1,94 @@
-import { Navigate } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
 import { getNextStep } from '../domain/cycle'
-import { Card, Badge, EmptyState } from '../components/ui/Card'
 
 export function HistoryPage() {
   const { data } = useApp()
   if (getNextStep(data) !== 'dashboard') return <Navigate to="/" replace />
 
   if (!data.baseline?.frozen) {
-    return <EmptyState title="Sem histórico ainda" description="Confirme a baseline para iniciar o histórico comparável." />
+    return (
+      <section className="gl-section">
+        <div className="gl-panel" style={{ textAlign: 'center' }}>
+          <strong>Sem histórico ainda</strong>
+          <p style={{ color: 'var(--muted)', fontSize: 13 }}>Confirme a baseline para iniciar o histórico comparável.</p>
+          <Link className="gl-button accent" to="/baseline" style={{ marginTop: 12 }}>
+            Ir para baseline
+          </Link>
+        </div>
+      </section>
+    )
   }
 
   const baselineAvg = data.baseline.items.reduce((a, i) => a + i.score, 0) / data.baseline.items.length
 
   return (
-    <div className="space-y-4">
-      <Card>
-        <h2 className="text-xl font-bold">Histórico do ciclo</h2>
-        <p className="mt-2 text-sm text-muted">Comparação entre baseline congelada e registros da Semana 1.</p>
-      </Card>
+    <section className="gl-section">
+      <div className="gl-section-header">
+        <div>
+          <div className="gl-eyebrow">Histórico</div>
+          <h2>Comparação do ciclo</h2>
+          <p>Baseline congelada versus registros semanais.</p>
+        </div>
+        <Link className="gl-button" to="/">
+          ← Visão geral
+        </Link>
+      </div>
 
-      <Card>
-        <Badge tone="accent">Baseline · {new Date(data.baseline.createdAt).toLocaleDateString('pt-BR')}</Badge>
-        <p className="mt-2 text-2xl font-black">Média {baselineAvg.toFixed(1)}</p>
-        <ul className="mt-4 space-y-3">
+      <div className="gl-panel">
+        <div className="gl-eyebrow">Baseline · {new Date(data.baseline.createdAt).toLocaleDateString('pt-BR')}</div>
+        <p style={{ fontSize: 28, fontWeight: 850, margin: '8px 0 16px' }}>Média {baselineAvg.toFixed(1)}</p>
+        <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 10 }}>
           {data.baseline.items.map((item) => (
-            <li key={item.dimension} className="rounded-xl bg-[#f0f2f5] p-3 text-sm">
+            <li key={item.dimension} style={{ background: 'var(--surface-soft)', borderRadius: 12, padding: 12, fontSize: 13 }}>
               <strong>{item.dimension}</strong> — {item.score}/5
-              <p className="mt-1 text-muted">{item.justification}</p>
+              <p style={{ margin: '6px 0 0', color: 'var(--muted)' }}>{item.justification}</p>
             </li>
           ))}
         </ul>
-      </Card>
+      </div>
 
       {data.evidences.length > 0 && (
-        <Card>
-          <h3 className="font-bold">Evidências ({data.evidences.length})</h3>
-          <ul className="mt-3 space-y-2 text-sm">
+        <div className="gl-panel" style={{ marginTop: 14 }}>
+          <h3 style={{ margin: '0 0 10px', fontSize: 16 }}>Evidências ({data.evidences.length})</h3>
+          <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13 }}>
             {data.evidences.map((e) => (
-              <li key={e.id}>• S{e.week}: {e.title}</li>
+              <li key={e.id}>
+                S{e.week}: {e.title}
+              </li>
             ))}
           </ul>
-        </Card>
+        </div>
       )}
 
-      {data.checkins.filter((c) => c.status === 'completed').map((checkin) => (
-        <Card key={checkin.id}>
-          <Badge>Check-in semana {checkin.week}</Badge>
-          <p className="mt-2 text-sm"><strong>Aprendeu:</strong> {checkin.learned}</p>
-          <p className="mt-1 text-sm"><strong>Aplicou:</strong> {checkin.applied}</p>
-          <p className="mt-1 text-sm"><strong>Bloqueios:</strong> {checkin.blockers}</p>
-        </Card>
-      ))}
+      {data.checkins
+        .filter((c) => c.status === 'completed')
+        .map((checkin) => (
+          <article key={checkin.id} className="gl-panel" style={{ marginTop: 14 }}>
+            <span className="gl-tag" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}>
+              Check-in semana {checkin.week}
+            </span>
+            <p style={{ fontSize: 13, marginTop: 10 }}>
+              <strong>Aprendeu:</strong> {checkin.learned}
+            </p>
+            <p style={{ fontSize: 13 }}>
+              <strong>Aplicou:</strong> {checkin.applied}
+            </p>
+            <p style={{ fontSize: 13 }}>
+              <strong>Bloqueios:</strong> {checkin.blockers}
+            </p>
+          </article>
+        ))}
 
       {data.feedbacks.map((feedback) => (
-        <Card key={feedback.id}>
-          <Badge tone="green">Feedback semana {feedback.week}</Badge>
-          <p className="mt-2 text-xl font-bold">{feedback.score}/10</p>
-          <p className="mt-2 text-sm">{feedback.comment}</p>
-        </Card>
+        <article key={feedback.id} className="gl-panel" style={{ marginTop: 14 }}>
+          <span className="gl-tag" style={{ background: 'var(--green-soft)', color: 'var(--green)' }}>
+            Feedback semana {feedback.week}
+          </span>
+          <p style={{ fontSize: 24, fontWeight: 800, margin: '8px 0' }}>{feedback.score}/10</p>
+          <p style={{ fontSize: 13 }}>{feedback.comment}</p>
+        </article>
       ))}
-    </div>
+    </section>
   )
 }

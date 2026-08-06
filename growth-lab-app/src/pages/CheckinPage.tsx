@@ -1,11 +1,8 @@
 import { useState } from 'react'
-import { Navigate } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
 import { checkinFormSchema } from '../schemas/forms'
 import { getNextStep, getCurrentWeek } from '../domain/cycle'
-import { Card, Badge } from '../components/ui/Card'
-import { Textarea } from '../components/ui/Input'
-import { Button } from '../components/ui/Button'
 
 export function CheckinPage() {
   const { data, saveCheckin, saving } = useApp()
@@ -35,29 +32,67 @@ export function CheckinPage() {
   }
 
   return (
-    <Card>
-      <Badge tone="accent">Semana {week}</Badge>
-      <h2 className="mt-2 text-xl font-bold">Check-in semanal</h2>
-      <p className="mt-2 text-sm text-muted">Responda em poucos minutos. Você pode salvar rascunho e retomar depois.</p>
-
-      <form className="mt-6 grid gap-4" onSubmit={(e) => { e.preventDefault(); if (validate(false)) saveCheckin(form) }}>
-        <Textarea label="O que aprendi?" value={form.learned} onChange={(e) => setForm({ ...form, learned: e.target.value })} />
-        <Textarea label="Onde apliquei?" value={form.applied} onChange={(e) => setForm({ ...form, applied: e.target.value })} />
-        <Textarea label="Qual evidência prova isso?" value={form.evidenceRef} onChange={(e) => setForm({ ...form, evidenceRef: e.target.value })} />
-        <Textarea label="Qual bloqueio apareceu?" value={form.blockers} onChange={(e) => setForm({ ...form, blockers: e.target.value })} />
-        <Textarea label="Próxima menor ação" value={form.nextAction} onChange={(e) => setForm({ ...form, nextAction: e.target.value })} />
-        {errors && <p className="text-sm text-red" role="alert">{errors}</p>}
-        <div className="flex flex-wrap gap-2">
-          <Button type="button" variant="secondary" loading={saving} onClick={() => { if (validate(true)) saveCheckin(form, true) }}>
-            Salvar rascunho
-          </Button>
-          <Button type="submit" variant="primary" loading={saving}>Enviar check-in</Button>
+    <section className="gl-section">
+      <div className="gl-section-header">
+        <div>
+          <div className="gl-eyebrow">Semana {week}</div>
+          <h2>Check-in semanal</h2>
+          <p>Responda em poucos minutos. Você pode salvar rascunho e retomar depois.</p>
         </div>
-      </form>
+        <Link className="gl-button" to="/">
+          ← Visão geral
+        </Link>
+      </div>
 
-      {existing?.status === 'completed' && (
-        <p className="mt-4 text-sm text-green" role="status">Check-in da semana {week} já enviado.</p>
-      )}
-    </Card>
+      <div className="gl-panel">
+        <form
+          onSubmit={(e) => {
+            e.preventDefault()
+            if (validate(false)) saveCheckin(form)
+          }}
+        >
+          {(
+            [
+              ['learned', 'O que aprendi?'],
+              ['applied', 'Onde apliquei?'],
+              ['evidenceRef', 'Qual evidência prova isso?'],
+              ['blockers', 'Qual bloqueio apareceu?'],
+              ['nextAction', 'Próxima menor ação'],
+            ] as const
+          ).map(([key, label]) => (
+            <div className="gl-field" key={key}>
+              <label htmlFor={key}>{label}</label>
+              <textarea id={key} value={form[key]} onChange={(e) => setForm({ ...form, [key]: e.target.value })} />
+            </div>
+          ))}
+          {errors && (
+            <p style={{ color: 'var(--red)', fontSize: 13 }} role="alert">
+              {errors}
+            </p>
+          )}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
+            <button
+              type="button"
+              className="gl-button"
+              disabled={saving}
+              onClick={() => {
+                if (validate(true)) saveCheckin(form, true)
+              }}
+            >
+              {saving ? 'Salvando…' : 'Salvar rascunho'}
+            </button>
+            <button type="submit" className="gl-button primary" disabled={saving}>
+              Enviar check-in
+            </button>
+          </div>
+        </form>
+
+        {existing?.status === 'completed' && (
+          <p style={{ marginTop: 16, color: 'var(--green)', fontSize: 13 }} role="status">
+            Check-in da semana {week} já enviado.
+          </p>
+        )}
+      </div>
+    </section>
   )
 }

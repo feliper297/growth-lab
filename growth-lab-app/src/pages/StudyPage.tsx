@@ -1,47 +1,60 @@
-import { Navigate } from 'react-router-dom'
+import { Link, Navigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
 import { STUDY_RESOURCES } from '../domain/constants'
 import { getNextStep } from '../domain/cycle'
-import { Card, Badge } from '../components/ui/Card'
-import { Button } from '../components/ui/Button'
 
 export function StudyPage() {
   const { data, markStudied } = useApp()
-  if (getNextStep(data) !== 'dashboard') return <Navigate to="/" replace />
+  const step = getNextStep(data)
+
+  if (step === 'start-cycle') return <Navigate to="/cycle/new" replace />
+  if (step === 'baseline') return <Navigate to="/baseline" replace />
 
   return (
-    <div className="space-y-4">
-      <Card>
-        <Badge tone="accent">Tutor guiado — mock honesto</Badge>
-        <h2 className="mt-2 text-xl font-bold">Estudo com condução</h2>
-        <p className="mt-2 text-sm text-muted">
-          Escolha um material, explique o conceito com suas palavras e registre o estudo.
-          Este fluxo <strong>não</strong> está conectado a um modelo de IA — Semana 1.
+    <section className="gl-section">
+      <div className="gl-section-header">
+        <div>
+          <div className="gl-eyebrow">Semana 1 · Fundamentos</div>
+          <h2>Estudo com condução</h2>
+          <p>
+            Escolha um material, explique o conceito com suas palavras e registre o estudo. Tutor guiado local — Semana 1
+            (sem LLM conectado).
+          </p>
+        </div>
+        <Link className="gl-button" to="/">
+          ← Visão geral
+        </Link>
+      </div>
+
+      <div className="gl-panel" style={{ marginBottom: 16 }}>
+        <div className="gl-eyebrow">Tutor guiado — mock honesto</div>
+        <p style={{ margin: '8px 0 0', color: 'var(--muted)', fontSize: 13 }}>
+          Depois de estudar, use o <Link to="/tutor" className="underline">tutor</Link> para explicar o conceito antes de registrar evidência.
         </p>
-      </Card>
+      </div>
 
       {STUDY_RESOURCES.map((resource) => {
         const done = data.studiedResourceIds.includes(resource.id)
         return (
-          <Card key={resource.id}>
-            <div className="flex flex-wrap items-start justify-between gap-3">
+          <article key={resource.id} className="gl-panel" style={{ marginBottom: 14 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 12 }}>
               <div>
-                <h3 className="font-bold">{resource.title}</h3>
-                <p className="mt-1 text-sm text-muted">{resource.topic}</p>
-                <p className="mt-1 text-xs text-muted">{resource.duration}</p>
+                <h3 style={{ margin: 0, fontSize: 16 }}>{resource.title}</h3>
+                <p style={{ margin: '6px 0 0', color: 'var(--muted)', fontSize: 13 }}>{resource.topic}</p>
+                <p style={{ margin: '4px 0 0', color: 'var(--muted)', fontSize: 11 }}>{resource.duration}</p>
               </div>
-              <div className="flex flex-wrap gap-2">
-                <a href={resource.url} className="text-sm font-semibold text-accent underline" target="_blank" rel="noreferrer">
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+                <a href={resource.url} className="gl-button soft small" target="_blank" rel="noreferrer">
                   Abrir material ↗
                 </a>
-                <Button variant={done ? 'soft' : 'primary'} disabled={done} onClick={() => markStudied(resource.id)}>
+                <button type="button" className={`gl-button small ${done ? 'soft' : 'accent'}`} disabled={done} onClick={() => markStudied(resource.id)}>
                   {done ? 'Estudo registrado ✓' : 'Registrar estudo'}
-                </Button>
+                </button>
               </div>
             </div>
-          </Card>
+          </article>
         )
       })}
-    </div>
+    </section>
   )
 }

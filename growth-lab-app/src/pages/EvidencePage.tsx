@@ -4,9 +4,6 @@ import { useApp } from '../context/AppContext'
 import { evidenceFormSchema } from '../schemas/forms'
 import { getNextStep, getCurrentWeek } from '../domain/cycle'
 import { DIMENSIONS, type Dimension } from '../domain/constants'
-import { Card, EmptyState, Badge } from '../components/ui/Card'
-import { Input, Textarea, Select } from '../components/ui/Input'
-import { Button } from '../components/ui/Button'
 
 export function EvidencePage() {
   const { data, addEvidence, saving } = useApp()
@@ -42,58 +39,102 @@ export function EvidencePage() {
   }
 
   return (
-    <div className="space-y-4">
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="text-xl font-bold">Evidências de aplicação</h2>
-        <Button variant="primary" onClick={() => setShowForm(true)}>+ Nova evidência</Button>
+    <section className="gl-section" id="evidences">
+      <div className="gl-section-header">
+        <div>
+          <div className="gl-eyebrow">Portfólio interno</div>
+          <h2>Evidências de evolução</h2>
+          <p>Registre links do Figma, Loom, documentos, diagramas, comparações e decisões aplicadas.</p>
+        </div>
+        <button type="button" className="gl-button accent" onClick={() => setShowForm(true)}>
+          + Nova evidência
+        </button>
       </div>
 
       {showForm && (
-        <Card>
-          <form className="grid gap-4" onSubmit={handleSubmit}>
-            <Select label="Semana" value={form.week} onChange={(e) => setForm({ ...form, week: Number(e.target.value) })}>
-              {[1, 2, 3, 4].map((w) => <option key={w} value={w}>Semana {w}</option>)}
-            </Select>
-            <Select label="Tipo" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
-              {['Documentação', 'Antes e depois', 'Fluxo', 'Diagrama', 'Teste', 'Outro'].map((t) => <option key={t}>{t}</option>)}
-            </Select>
-            <Select label="Critério relacionado" value={form.criterion} onChange={(e) => setForm({ ...form, criterion: e.target.value as Dimension })}>
-              {DIMENSIONS.map((d) => <option key={d} value={d}>{d}</option>)}
-            </Select>
-            <Input label="Título" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} error={errors.title} />
-            <Input label="Link (opcional)" value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} error={errors.url} />
-            <Textarea label="O que foi aplicado e o que mudou?" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} error={errors.description} />
-            <div className="flex gap-2">
-              <Button type="submit" variant="primary" loading={saving}>Salvar evidência</Button>
-              <Button type="button" variant="ghost" onClick={() => setShowForm(false)}>Cancelar</Button>
+        <div className="gl-panel" style={{ marginBottom: 16 }}>
+          <form onSubmit={handleSubmit}>
+            <div className="gl-field">
+              <label htmlFor="week">Semana</label>
+              <select id="week" value={form.week} onChange={(e) => setForm({ ...form, week: Number(e.target.value) })}>
+                {[1, 2, 3, 4].map((w) => (
+                  <option key={w} value={w}>
+                    Semana {w}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="gl-field">
+              <label htmlFor="type">Tipo</label>
+              <select id="type" value={form.type} onChange={(e) => setForm({ ...form, type: e.target.value })}>
+                {['Documentação', 'Antes e depois', 'Fluxo', 'Diagrama', 'Teste', 'Outro'].map((t) => (
+                  <option key={t}>{t}</option>
+                ))}
+              </select>
+            </div>
+            <div className="gl-field">
+              <label htmlFor="criterion">Critério relacionado</label>
+              <select id="criterion" value={form.criterion} onChange={(e) => setForm({ ...form, criterion: e.target.value as Dimension })}>
+                {DIMENSIONS.map((d) => (
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="gl-field">
+              <label htmlFor="title">Título</label>
+              <input id="title" value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} />
+              {errors.title && <span style={{ color: 'var(--red)', fontSize: 12 }}>{errors.title}</span>}
+            </div>
+            <div className="gl-field">
+              <label htmlFor="url">Link (opcional)</label>
+              <input id="url" value={form.url} onChange={(e) => setForm({ ...form, url: e.target.value })} />
+              {errors.url && <span style={{ color: 'var(--red)', fontSize: 12 }}>{errors.url}</span>}
+            </div>
+            <div className="gl-field">
+              <label htmlFor="description">O que foi aplicado e o que mudou?</label>
+              <textarea id="description" value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+              {errors.description && <span style={{ color: 'var(--red)', fontSize: 12 }}>{errors.description}</span>}
+            </div>
+            <div style={{ display: 'flex', gap: 8 }}>
+              <button type="submit" className="gl-button primary" disabled={saving}>
+                {saving ? 'Salvando…' : 'Salvar evidência'}
+              </button>
+              <button type="button" className="gl-button" onClick={() => setShowForm(false)}>
+                Cancelar
+              </button>
             </div>
           </form>
-        </Card>
+        </div>
       )}
 
       {data.evidences.length === 0 ? (
-        <EmptyState
-          title="Nenhuma evidência registrada"
-          description="Registre a primeira aplicação prática da trilha. Conteúdo sem evidência não comprova evolução."
-        />
+        <div className="gl-panel" style={{ textAlign: 'center' }}>
+          <div style={{ fontSize: 24 }}>◇</div>
+          <strong>Nenhuma evidência registrada</strong>
+          <p style={{ color: 'var(--muted)', fontSize: 13 }}>Adicione a primeira aplicação da trilha.</p>
+        </div>
       ) : (
         data.evidences.map((evidence) => (
-          <Card key={evidence.id}>
-            <div className="flex flex-wrap gap-2">
-              <Badge>Semana {evidence.week}</Badge>
-              <Badge tone="neutral">{evidence.type}</Badge>
-              {evidence.criterion && <Badge tone="accent">{evidence.criterion}</Badge>}
+          <article key={evidence.id} className="gl-panel" style={{ marginBottom: 14 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, fontSize: 11, color: 'var(--muted)' }}>
+              <span className="gl-tag" style={{ background: 'var(--accent-soft)', color: 'var(--accent)' }}>
+                Semana {evidence.week}
+              </span>
+              <span>{evidence.type}</span>
+              {evidence.criterion && <span>{evidence.criterion}</span>}
             </div>
-            <h3 className="mt-2 font-bold">{evidence.title}</h3>
-            <p className="mt-2 text-sm text-muted">{evidence.description}</p>
+            <h3 style={{ margin: '10px 0 6px', fontSize: 16 }}>{evidence.title}</h3>
+            <p style={{ margin: 0, color: 'var(--muted)', fontSize: 13 }}>{evidence.description}</p>
             {evidence.url && (
-              <a href={evidence.url} className="mt-2 inline-block text-sm font-semibold text-accent underline" target="_blank" rel="noreferrer">
+              <a href={evidence.url} className="gl-button soft small" style={{ marginTop: 12 }} target="_blank" rel="noreferrer">
                 Abrir artefato ↗
               </a>
             )}
-          </Card>
+          </article>
         ))
       )}
-    </div>
+    </section>
   )
 }
