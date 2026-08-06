@@ -1,7 +1,5 @@
 import { useState } from 'react'
-import { Link, Navigate } from 'react-router-dom'
-import { useApp } from '../context/AppContext'
-import { getNextStep } from '../domain/cycle'
+import { Link } from 'react-router-dom'
 
 const QUESTIONS = [
   { id: 'problem', prompt: 'Qual problema o Growth Lab resolve e para quem?', hint: 'Evite descrever a solução antes do problema.' },
@@ -12,7 +10,6 @@ const QUESTIONS = [
 ]
 
 export function TutorPage() {
-  const { data } = useApp()
   const [step, setStep] = useState(0)
   const [answers, setAnswers] = useState<Record<string, string>>(() => {
     try {
@@ -21,8 +18,6 @@ export function TutorPage() {
       return {}
     }
   })
-
-  if (getNextStep(data) !== 'dashboard') return <Navigate to="/" replace />
 
   const current = QUESTIONS[step]
   const value = answers[current.id] ?? ''

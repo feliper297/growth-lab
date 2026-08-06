@@ -1,14 +1,9 @@
-import { Link, Navigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
 import { STUDY_RESOURCES } from '../domain/constants'
-import { getNextStep } from '../domain/cycle'
 
 export function StudyPage() {
   const { data, markStudied } = useApp()
-  const step = getNextStep(data)
-
-  if (step === 'start-cycle') return <Navigate to="/cycle/new" replace />
-  if (step === 'baseline') return <Navigate to="/baseline" replace />
 
   return (
     <section className="gl-section">

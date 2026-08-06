@@ -9,6 +9,7 @@ import { EvidencePage } from './pages/EvidencePage'
 import { CheckinPage } from './pages/CheckinPage'
 import { FeedbackPage } from './pages/FeedbackPage'
 import { TutorPage } from './pages/TutorPage'
+import { WeekTrailPage } from './pages/WeekTrailPage'
 import { HistoryPage } from './pages/HistoryPage'
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
             <Route index element={<TodayPage />} />
             <Route path="cycle/new" element={<StartCyclePage />} />
             <Route path="baseline" element={<BaselinePage />} />
+            <Route path="week/:weekId" element={<WeekTrailPage />} />
             <Route path="study" element={<StudyPage />} />
             <Route path="evidence" element={<EvidencePage />} />
             <Route path="checkin" element={<CheckinPage />} />

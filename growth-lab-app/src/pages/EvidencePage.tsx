@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { Navigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
 import { evidenceFormSchema } from '../schemas/forms'
-import { getNextStep, getCurrentWeek } from '../domain/cycle'
+import { getCurrentWeek } from '../domain/cycle'
 import { DIMENSIONS, type Dimension } from '../domain/constants'
 
 export function EvidencePage() {
@@ -17,8 +16,6 @@ export function EvidencePage() {
     criterion: DIMENSIONS[0] as Dimension,
   })
   const [errors, setErrors] = useState<Record<string, string>>({})
-
-  if (getNextStep(data) !== 'dashboard') return <Navigate to="/" replace />
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault()

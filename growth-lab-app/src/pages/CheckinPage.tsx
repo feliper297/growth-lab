@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Link, Navigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
 import { checkinFormSchema } from '../schemas/forms'
-import { getNextStep, getCurrentWeek } from '../domain/cycle'
+import { getCurrentWeek } from '../domain/cycle'
 
 export function CheckinPage() {
   const { data, saveCheckin, saving } = useApp()
@@ -17,8 +17,6 @@ export function CheckinPage() {
     nextAction: existing?.nextAction ?? '',
   })
   const [errors, setErrors] = useState<string | null>(null)
-
-  if (getNextStep(data) !== 'dashboard') return <Navigate to="/" replace />
 
   function validate(asDraft: boolean) {
     if (asDraft) return true

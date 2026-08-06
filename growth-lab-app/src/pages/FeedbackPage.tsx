@@ -1,16 +1,14 @@
 import { useState } from 'react'
-import { Link, Navigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
 import { feedbackFormSchema } from '../schemas/forms'
-import { getNextStep, getCurrentWeek } from '../domain/cycle'
+import { getCurrentWeek } from '../domain/cycle'
 
 export function FeedbackPage() {
   const { data, addFeedback, saving } = useApp()
   const week = getCurrentWeek(data.cycle?.startDate ?? new Date().toISOString())
   const [form, setForm] = useState({ week, score: 7, comment: '', nextAction: '' })
   const [errors, setErrors] = useState<string | null>(null)
-
-  if (getNextStep(data) !== 'dashboard') return <Navigate to="/" replace />
 
   if (data.role !== 'evaluator') {
     return (

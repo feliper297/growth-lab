@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useApp } from '../../context/AppContext'
 import { calculateProgress, deriveNextAction, getNextStep } from '../../domain/cycle'
+import { getCompletedResourceIds, totalTrailProgress } from '../../domain/weeks'
 
 function DayGrid({ progress }: { progress: number }) {
   const doneDays = Math.round((progress / 100) * 30)
@@ -26,12 +27,12 @@ function DayGrid({ progress }: { progress: number }) {
 export function OverviewHero() {
   const { data } = useApp()
   const step = getNextStep(data)
-  const progress = calculateProgress(data)
+  const progress = Math.max(calculateProgress(data), totalTrailProgress(getCompletedResourceIds()))
   const next = deriveNextAction(data)
 
-  const primaryHref = step === 'start-cycle' ? '/cycle/new' : step === 'baseline' ? '/baseline' : next.route
+  const primaryHref = step === 'start-cycle' ? '/week/1' : step === 'baseline' ? '/baseline' : next.route
   const primaryLabel =
-    step === 'start-cycle' ? 'Iniciar ciclo' : step === 'baseline' ? 'Registrar baseline' : next.title
+    step === 'start-cycle' ? 'Começar trilha' : step === 'baseline' ? 'Registrar baseline' : next.title
 
   return (
     <>

@@ -1,14 +1,14 @@
 import { NavLink } from 'react-router-dom'
 import { useApp } from '../../context/AppContext'
 import { calculateProgress, getNextStep } from '../../domain/cycle'
-import { STUDY_RESOURCES } from '../../domain/constants'
+import { getCompletedResourceIds, totalTrailProgress, WEEKS } from '../../domain/weeks'
 
 const navItems = [
   { to: '/', label: 'Visão geral', icon: '01', end: true },
-  { to: '/study', label: 'Fundamentos', icon: 'W1' },
-  { to: '/tutor', label: 'Produto e jornada', icon: 'W2' },
-  { to: '/checkin', label: 'Sistemas e dados', icon: 'W3' },
-  { to: '/history', label: 'IA e autonomia', icon: 'W4' },
+  { to: '/week/1', label: 'Fundamentos', icon: 'W1' },
+  { to: '/week/2', label: 'Produto e jornada', icon: 'W2' },
+  { to: '/week/3', label: 'Sistemas e dados', icon: 'W3' },
+  { to: '/week/4', label: 'IA e autonomia', icon: 'W4' },
   { to: '/evidence', label: 'Evidências', icon: 'EV' },
   { to: '/feedback', label: 'Avaliação final', icon: 'AV' },
 ]
@@ -20,10 +20,12 @@ type Props = {
 
 export function Sidebar({ open, onClose }: Props) {
   const { data } = useApp()
-  const progress = calculateProgress(data)
+  const flowProgress = calculateProgress(data)
+  const trailProgress = totalTrailProgress(getCompletedResourceIds())
+  const progress = Math.max(flowProgress, trailProgress)
   const step = getNextStep(data)
-  const studied = data.studiedResourceIds.length
-  const totalResources = STUDY_RESOURCES.length
+  const completedResources = getCompletedResourceIds().filter((id) => WEEKS.some((w) => w.resources.some((r) => r.id === id))).length
+  const totalResources = WEEKS.reduce((sum, w) => sum + w.resources.length, 0)
   const evidenceCount = data.evidences.length
 
   const statusLabel =
@@ -60,7 +62,7 @@ export function Sidebar({ open, onClose }: Props) {
           <div className="gl-progress-bar" style={{ width: `${progress}%` }} />
         </div>
         <div className="gl-cycle-meta">
-          <span>{studied} de {totalResources} conteúdos</span>
+          <span>{completedResources} de {totalResources} conteúdos</span>
           <span>{evidenceCount} evidências</span>
         </div>
       </div>

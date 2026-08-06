@@ -1,10 +1,8 @@
-import { Link, Navigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
-import { getNextStep } from '../domain/cycle'
 
 export function HistoryPage() {
   const { data } = useApp()
-  if (getNextStep(data) !== 'dashboard') return <Navigate to="/" replace />
 
   if (!data.baseline?.frozen) {
     return (
