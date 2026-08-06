@@ -1,7 +1,12 @@
 import { NavLink } from 'react-router-dom'
 import { useApp } from '../../context/AppContext'
-import { calculateProgress, getNextStep } from '../../domain/cycle'
-import { getCompletedResourceIds, totalTrailProgress, WEEKS } from '../../domain/weeks'
+import {
+  countCompletedResources,
+  getAllResourcesCount,
+  getCompletedResourceIds,
+  getPrototypeCycleStatus,
+  getPrototypeOverallProgress,
+} from '../../domain/weeks'
 
 const navItems = [
   { to: '/', label: 'Visão geral', icon: '01', end: true },
@@ -20,20 +25,11 @@ type Props = {
 
 export function Sidebar({ open, onClose }: Props) {
   const { data } = useApp()
-  const flowProgress = calculateProgress(data)
-  const trailProgress = totalTrailProgress(getCompletedResourceIds())
-  const progress = Math.max(flowProgress, trailProgress)
-  const step = getNextStep(data)
-  const completedResources = getCompletedResourceIds().filter((id) => WEEKS.some((w) => w.resources.some((r) => r.id === id))).length
-  const totalResources = WEEKS.reduce((sum, w) => sum + w.resources.length, 0)
-  const evidenceCount = data.evidences.length
-
-  const statusLabel =
-    step === 'start-cycle'
-      ? 'Ciclo não iniciado'
-      : step === 'baseline'
-        ? 'Baseline pendente'
-        : 'Ciclo iniciado'
+  const completed = getCompletedResourceIds()
+  const progress = getPrototypeOverallProgress(completed, data.evidences.length)
+  const completedResources = countCompletedResources(completed)
+  const totalResources = getAllResourcesCount()
+  const statusLabel = getPrototypeCycleStatus(progress)
 
   return (
     <aside className={`gl-sidebar${open ? ' open' : ''}`} aria-label="Navegação lateral">
@@ -62,8 +58,10 @@ export function Sidebar({ open, onClose }: Props) {
           <div className="gl-progress-bar" style={{ width: `${progress}%` }} />
         </div>
         <div className="gl-cycle-meta">
-          <span>{completedResources} de {totalResources} conteúdos</span>
-          <span>{evidenceCount} evidências</span>
+          <span>
+            {completedResources} de {totalResources} conteúdos
+          </span>
+          <span>{data.evidences.length} evidências</span>
         </div>
       </div>
 

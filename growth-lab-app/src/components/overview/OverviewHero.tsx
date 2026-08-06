@@ -1,7 +1,11 @@
 import { Link } from 'react-router-dom'
 import { useApp } from '../../context/AppContext'
-import { calculateProgress, deriveNextAction, getNextStep } from '../../domain/cycle'
-import { getCompletedResourceIds, totalTrailProgress } from '../../domain/weeks'
+import {
+  countCompletedResources,
+  getCompletedResourceIds,
+  getPrototypeAverageScore,
+  getPrototypeOverallProgress,
+} from '../../domain/weeks'
 
 function DayGrid({ progress }: { progress: number }) {
   const doneDays = Math.round((progress / 100) * 30)
@@ -26,13 +30,10 @@ function DayGrid({ progress }: { progress: number }) {
 
 export function OverviewHero() {
   const { data } = useApp()
-  const step = getNextStep(data)
-  const progress = Math.max(calculateProgress(data), totalTrailProgress(getCompletedResourceIds()))
-  const next = deriveNextAction(data)
-
-  const primaryHref = step === 'start-cycle' ? '/week/1' : step === 'baseline' ? '/baseline' : next.route
-  const primaryLabel =
-    step === 'start-cycle' ? 'Começar trilha' : step === 'baseline' ? 'Registrar baseline' : next.title
+  const completed = getCompletedResourceIds()
+  const completedCount = countCompletedResources(completed)
+  const progress = getPrototypeOverallProgress(completed, data.evidences.length)
+  const averageScore = getPrototypeAverageScore()
 
   return (
     <>
@@ -45,8 +46,8 @@ export function OverviewHero() {
             autonomia e previsibilidade — sempre com aplicação em demandas reais.
           </p>
           <div className="gl-hero-actions">
-            <Link className="gl-button primary" to={primaryHref}>
-              {step === 'start-cycle' ? 'Começar trilha' : primaryLabel}
+            <Link className="gl-button primary" to="/week/1">
+              Começar trilha
             </Link>
             <Link className="gl-button ghost" to="/tutor">
               Abrir tutor de IA
@@ -76,7 +77,7 @@ export function OverviewHero() {
           </article>
           <article className="gl-stat-card">
             <div className="gl-stat-icon">✓</div>
-            <span className="value">{data.studiedResourceIds.length}</span>
+            <span className="value">{completedCount}</span>
             <span className="label">Conteúdos concluídos</span>
           </article>
           <article className="gl-stat-card">
@@ -86,13 +87,7 @@ export function OverviewHero() {
           </article>
           <article className="gl-stat-card">
             <div className="gl-stat-icon">★</div>
-            <span className="value">
-              {data.baseline?.frozen
-                ? (
-                    data.baseline.items.reduce((sum, item) => sum + item.score, 0) / data.baseline.items.length
-                  ).toFixed(1)
-                : '—'}
-            </span>
+            <span className="value">{averageScore.toFixed(1)}</span>
             <span className="label">Média de avaliação</span>
           </article>
         </div>

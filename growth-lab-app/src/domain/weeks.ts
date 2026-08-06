@@ -238,3 +238,38 @@ export function totalTrailProgress(completed: string[]): number {
   if (all.length === 0) return 0
   return Math.round((completed.filter((id) => all.some((r) => r.id === id)).length / all.length) * 100)
 }
+
+export function getAllResourcesCount(): number {
+  return WEEKS.reduce((sum, week) => sum + week.resources.length, 0)
+}
+
+/** Mesma fórmula do projeto-base: 70% conteúdos + 30% evidências (meta 8). */
+export function getPrototypeOverallProgress(completed: string[], evidenceCount: number): number {
+  const total = getAllResourcesCount()
+  const done = completed.filter((id) => WEEKS.some((w) => w.resources.some((r) => r.id === id))).length
+  const resourcePart = (done / total) * 70
+  const evidencePart = Math.min(evidenceCount / 8, 1) * 30
+  return Math.round(resourcePart + evidencePart)
+}
+
+export function getPrototypeCycleStatus(progress: number): string {
+  if (progress >= 100) return 'Ciclo concluído'
+  if (progress >= 50) return 'Em evolução'
+  return 'Ciclo iniciado'
+}
+
+export function getPrototypeAverageScore(): number {
+  try {
+    const raw = localStorage.getItem('growthlab.scores')
+    const scores = raw ? (JSON.parse(raw) as Record<string, number>) : {}
+    const values = Object.values(scores).filter((v) => typeof v === 'number')
+    if (values.length === 0) return 3.0
+    return values.reduce((sum, v) => sum + v, 0) / values.length
+  } catch {
+    return 3.0
+  }
+}
+
+export function countCompletedResources(completed: string[]): number {
+  return completed.filter((id) => WEEKS.some((w) => w.resources.some((r) => r.id === id))).length
+}
